@@ -37,15 +37,22 @@ brew, apt, dnf, winget and scoop and installs nothing.
 The skill is the folder `skills/github-backbone/` (`SKILL.md`, `scripts/`, `templates/`,
 `references/`). Copy or symlink it, or install the repo as a plugin.
 
-Replace `<repo>` with this repository's `owner/name` (the `repository` field in
-`.claude-plugin/plugin.json`) or a local path to this folder.
+The repository is `ragnarlothbrok53/gh-backbone-skill`. Every command below also accepts a local
+path to a clone instead.
+
+To copy the skill folder for a manual install:
+
+```bash
+git clone https://github.com/ragnarlothbrok53/gh-backbone-skill.git
+```
 
 ### Claude Code
 
 As a plugin from this marketplace:
 
 ```bash
-claude plugin marketplace add <repo>          # or, in a session: /plugin marketplace add <repo>
+claude plugin marketplace add ragnarlothbrok53/gh-backbone-skill
+# or, inside a session: /plugin marketplace add ragnarlothbrok53/gh-backbone-skill
 claude plugin install github-backbone@gh-backbone-skill
 ```
 
@@ -61,13 +68,14 @@ Copy `skills/github-backbone` to `~/.agents/skills/github-backbone` (all project
 `<project>/.agents/skills/github-backbone`. Codex does not read `~/.codex/skills` or
 `.claude/skills`. Invoke with `$github-backbone`, pick it from `/skills`, or ask in words.
 
-As a plugin: `codex plugin marketplace add <repo>` registers `.agents/plugins/marketplace.json`;
+As a plugin: `codex plugin marketplace add ragnarlothbrok53/gh-backbone-skill` registers
+`.agents/plugins/marketplace.json`;
 install `github-backbone` from the Plugins Directory in the app.
 
 ### Gemini CLI
 
 ```bash
-gemini skills install https://github.com/<repo> --path skills/github-backbone
+gemini skills install https://github.com/ragnarlothbrok53/gh-backbone-skill --path skills/github-backbone
 ```
 
 or copy the folder to `.gemini/skills/` / `.agents/skills/` (workspace) or `~/.gemini/skills/`.
