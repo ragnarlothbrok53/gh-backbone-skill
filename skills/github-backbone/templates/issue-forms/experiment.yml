@@ -1,0 +1,33 @@
+name: Experiment
+description: Test a hypothesis with a measurable result.
+title: "experiment: "
+labels: ["type:experiment", "hypothesis"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis
+      description: What do you expect, and why?
+      placeholder: Changing X will improve Y by at least Z because ...
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method
+      description: Setup, data, commands, baseline you compare against.
+    validations:
+      required: true
+  - type: textarea
+    id: metric
+    attributes:
+      label: Success metric
+      description: The number or observation that confirms or rejects the hypothesis.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result (fill in when done)
+      description: Paste real output, link runs and the commit used. Relabel to `confirmed` only with evidence.
+      render: text

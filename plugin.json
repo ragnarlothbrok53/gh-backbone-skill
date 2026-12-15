@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "github-backbone",
+  "version": "1.0.0",
+  "description": "Set up and audit a GitHub engineering workflow with the gh CLI: labels, milestones, epics with sub-issues, issue forms, PR template with evidence, CODEOWNERS, language-aware CI, Dependabot alerts, Projects v2 board, rulesets, baseline release, and AGENTS.md/CLAUDE.md plus Claude Code and Codex permissions. Idempotent, never clobbers.",
+  "author": {
+    "name": "ragnarlothbrok53",
+    "url": "https://github.com/ragnarlothbrok53"
+  },
+  "homepage": "https://github.com/ragnarlothbrok53/gh-backbone-skill",
+  "repository": "https://github.com/ragnarlothbrok53/gh-backbone-skill",
+  "license": "MIT",
+  "keywords": ["github", "gh", "workflow", "issues", "pull-requests", "ci", "projects", "agents-md"]
+}

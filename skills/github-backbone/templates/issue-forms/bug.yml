@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is broken or behaves differently from what is documented.
+title: "bug: "
+labels: ["type:bug", "hypothesis"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting. Please give enough detail for someone else to reproduce it.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `...`
+        2. See error
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Exact command, error output, logs or screenshots.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v1.2.0 or a commit SHA
+  - type: dropdown
+    id: priority
+    attributes:
+      label: How bad is it?
+      options:
+        - P0 - blocks everyone, no workaround
+        - P1 - serious, workaround exists
+        - P2 - normal
+        - P3 - minor
+    validations:
+      required: true

@@ -1,0 +1,28 @@
+name: CI (Python)
+
+on:
+  push:
+    branches: [@@DEFAULT_BRANCH@@]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - name: Install
+        run: |
+          @@INSTALL@@
+      - name: Test
+        run: |
+          @@TEST@@

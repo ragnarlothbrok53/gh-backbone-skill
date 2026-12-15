@@ -1,0 +1,46 @@
+{
+  "labels": [
+    {"name": "P0", "color": "b60205", "description": "Priority 0: critical, drop everything"},
+    {"name": "P1", "color": "d93f0b", "description": "Priority 1: high, needed this milestone"},
+    {"name": "P2", "color": "fbca04", "description": "Priority 2: normal"},
+    {"name": "P3", "color": "c5def5", "description": "Priority 3: low, nice to have"},
+    {"name": "confirmed", "color": "0e8a16", "description": "Backed by evidence (test, output, measurement)"},
+    {"name": "hypothesis", "color": "d4c5f9", "description": "Unverified idea or suspected cause; needs evidence"},
+    {"name": "type:bug", "color": "d73a4a", "description": "Something is broken"},
+    {"name": "type:task", "color": "1d76db", "description": "Concrete piece of work"},
+    {"name": "type:feature", "color": "a2eeef", "description": "New capability or improvement"},
+    {"name": "type:experiment", "color": "5319e7", "description": "Tests a hypothesis with a measurable result"},
+    {"name": "type:data", "color": "006b75", "description": "Dataset, corpus or source"},
+    {"name": "type:docs", "color": "0075ca", "description": "Documentation"},
+    {"name": "type:chore", "color": "ededed", "description": "Maintenance, tooling, CI"},
+    {"name": "team:core", "color": "bfd4f2", "description": "Owned by the core team"},
+    {"name": "team:infra", "color": "bfd4f2", "description": "Owned by the infrastructure team"},
+    {"name": "team:docs", "color": "bfd4f2", "description": "Owned by the docs team"},
+    {"name": "epic", "color": "3e4b9e", "description": "Parent issue that groups sub-issues"},
+    {"name": "needs review", "color": "fbca04", "description": "Ready for a reviewer"},
+    {"name": "blocked", "color": "000000", "description": "Waiting on something outside this issue"}
+  ],
+  "github_default_labels": ["bug", "documentation", "duplicate", "enhancement", "good first issue",
+                            "help wanted", "invalid", "question", "wontfix"],
+  "milestones": [
+    {"title": "Step 0: Setup", "description": "Repository, CI and workflow in place"},
+    {"title": "Step 1: First working version", "description": "Smallest end-to-end result with evidence"},
+    {"title": "Step 2: Hardening", "description": "Tests, docs and fixes before wider use"}
+  ],
+  "epics": [],
+  "project": {
+    "title": "",
+    "fields": {
+      "Priority": ["P0", "P1", "P2", "P3"],
+      "Step": "milestones",
+      "Team": "teams"
+    }
+  },
+  "repo": {
+    "description": "",
+    "topics": [],
+    "discussions": false
+  },
+  "release": {"tag": "v0.0.0", "title": "Baseline", "notes": "Baseline before adopting the GitHub workflow."},
+  "ruleset": {"name": "github-backbone: protect default branch", "require_pull_request": false}
+}

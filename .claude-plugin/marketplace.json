@@ -1,0 +1,17 @@
+{
+  "name": "gh-backbone-skill",
+  "description": "GitHub Backbone: one skill that sets up issues, pull requests, CI, project boards and agent instructions in any repository.",
+  "owner": {
+    "name": "ragnarlothbrok53",
+    "url": "https://github.com/ragnarlothbrok53"
+  },
+  "plugins": [
+    {
+      "name": "github-backbone",
+      "source": "./",
+      "description": "Set up and audit a GitHub engineering workflow with the gh CLI: labels, milestones, epics with sub-issues, issue forms, PR template with evidence, CODEOWNERS, language-aware CI, Dependabot alerts, Projects v2 board, rulesets, baseline release, and AGENTS.md/CLAUDE.md plus Claude Code and Codex permissions. Idempotent, never clobbers.",
+      "category": "productivity",
+      "tags": ["github", "gh", "workflow", "ci", "projects"]
+    }
+  ]
+}

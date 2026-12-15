@@ -1,0 +1,43 @@
+<!-- github-backbone:start -->
+<!-- Managed by the github-backbone skill. Edit freely; re-running the skill replaces only this block. -->
+## GitHub workflow
+
+Every change follows: **issue -> branch -> pull request -> CI -> review -> merge**.
+Use the `gh` CLI for all GitHub work. Repository: `@@REPO@@`, default branch: `@@DEFAULT_BRANCH@@`.
+
+1. **Issue first.** Find the issue (`gh issue list --search "<words>"`) or open one with a
+   `type:*` label and a priority (`P0` urgent ... `P3` low). Large work gets an `epic`
+   issue with sub-issues. Put it in a milestone when it belongs to a planned step.
+2. **Branch.** Start from an up-to-date default branch:
+   `git fetch origin && git switch -c <type>/<issue>-<slug> origin/@@DEFAULT_BRANCH@@`
+   (for example `fix/42-empty-config`). One issue per branch.
+3. **Commit.** Small, focused commits whose messages say what and why, ending with `Refs #<issue>`.
+4. **Test locally.** Run `@@TEST_CMD@@` and keep the output for the evidence section.
+5. **Pull request.** `git push -u origin <branch>`, then
+   `gh pr create --title "<summary>" --body-file <file>` using the PR template.
+   The body says `Closes #<issue>` and fills in **Evidence**. Add the `needs review` label.
+6. **CI.** `gh pr checks --watch`. Fix failures on the same branch; never merge red CI.
+7. **Review.** Respond to every comment. An agent never approves or merges its own
+   pull request without an explicit go-ahead from a human.
+8. **Merge.** @@MERGE_TEXT@@
+9. **Close the loop.** Check the issue closed, the project item shows Done, and the
+   branch is deleted (`git switch @@DEFAULT_BRANCH@@ && git pull --ff-only`).
+
+### Evidence rules
+
+- Every claim of "works", "fixed" or "faster" needs evidence in the PR or issue: the exact
+  command and the relevant lines of its output, a test name, a CI run link, a log excerpt,
+  a benchmark, or a screenshot. Do not paraphrase results.
+- Unverified ideas and suspected causes are labelled `hypothesis`; change the label to
+  `confirmed` only when evidence is attached.
+- Report failures, skipped tests and known gaps plainly in the PR body.
+- Data, sources and experiments: record where the data came from, its licence, the
+  command or notebook that produced a result, and the commit it ran on.
+
+### Ask a human before
+
+- merging, pushing to `@@DEFAULT_BRANCH@@`, force-pushing, or rewriting shared history;
+- deleting branches, tags, releases, labels or issues;
+- changing repository settings, rulesets, secrets or CI permissions;
+- adding a dependency or a GitHub Action.
+<!-- github-backbone:end -->

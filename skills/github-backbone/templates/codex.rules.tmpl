@@ -1,0 +1,78 @@
+# github-backbone: Codex command rules for the GitHub workflow.
+# Project rules load only when this project's .codex/ layer is trusted.
+# "allow" runs the command outside the sandbox (gh needs network and the keyring);
+# "prompt" asks every time. The most restrictive matching rule wins.
+# Test a command: codex execpolicy check --pretty --rules .codex/rules/github-backbone.rules -- gh pr view 7
+
+prefix_rule(
+    pattern = ["gh", "issue", ["list", "view", "create", "edit", "comment", "develop"]],
+    decision = "allow",
+    justification = "Routine issue work in the issue -> branch -> PR workflow",
+    match = ["gh issue list --state open", "gh issue view 12"],
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", ["list", "view", "create", "edit", "comment", "checks", "diff", "status"]],
+    decision = "allow",
+    justification = "Opening and following pull requests",
+    match = ["gh pr checks --watch", "gh pr create --fill"],
+    not_match = ["gh pr merge 7"],
+)
+
+prefix_rule(
+    pattern = ["gh", "label", ["list", "create"]],
+    decision = "allow",
+)
+
+prefix_rule(
+    pattern = ["gh", "project", ["list", "view", "field-list", "item-list", "item-add", "item-edit"]],
+    decision = "allow",
+)
+
+prefix_rule(
+    pattern = ["gh", "run", ["list", "view", "watch"]],
+    decision = "allow",
+)
+
+prefix_rule(
+    pattern = ["gh", "release", ["list", "view"]],
+    decision = "allow",
+)
+
+prefix_rule(
+    pattern = ["gh", "auth", "status"],
+    decision = "allow",
+)
+
+prefix_rule(
+    pattern = ["gh", "pr", ["merge", "review"]],
+    decision = "prompt",
+    justification = "Merging and approving need a human go-ahead",
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Check the target branch: never push to @@DEFAULT_BRANCH@@ or force-push without approval",
+)
+
+prefix_rule(
+    pattern = ["gh", "api"],
+    decision = "prompt",
+    justification = "Raw API calls can change anything; confirm each one",
+)
+
+prefix_rule(
+    pattern = ["gh", "release", ["create", "delete", "edit", "upload"]],
+    decision = "prompt",
+)
+
+prefix_rule(
+    pattern = ["gh", "repo", ["create", "delete", "edit", "rename", "archive"]],
+    decision = "prompt",
+)
+
+prefix_rule(
+    pattern = ["gh", ["label", "issue"], ["delete", "transfer"]],
+    decision = "prompt",
+)

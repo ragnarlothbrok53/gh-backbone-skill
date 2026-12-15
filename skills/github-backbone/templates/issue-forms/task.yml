@@ -1,0 +1,32 @@
+name: Task
+description: A concrete piece of work with a clear definition of done.
+title: "task: "
+labels: ["type:task"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: Checkable items. Include the evidence that will prove it (test, command output, link).
+      value: |
+        - [ ]
+        - [ ] Evidence attached to the PR
+    validations:
+      required: true
+  - type: input
+    id: parent
+    attributes:
+      label: Parent epic (optional)
+      placeholder: "#12"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Context, links, constraints.

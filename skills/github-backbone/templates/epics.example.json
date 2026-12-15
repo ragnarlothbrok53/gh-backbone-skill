@@ -1,0 +1,15 @@
+{
+  "epics": [
+    {
+      "title": "Epic: Project foundations",
+      "body": "Everything needed before feature work starts.",
+      "labels": ["epic", "P1", "team:core"],
+      "milestone": "Step 0: Setup",
+      "tasks": [
+        {"title": "Write the README quick start", "labels": ["type:docs", "P2"]},
+        {"title": "Make CI run the test suite on every pull request", "labels": ["type:chore", "P1"]},
+        {"title": "Record data sources and licences", "labels": ["type:data", "P2"], "body": "Use the data/source issue form fields."}
+      ]
+    }
+  ]
+}

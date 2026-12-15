@@ -1,0 +1,38 @@
+name: Data or source
+description: Propose or record a dataset, corpus, paper or other source.
+title: "data: "
+labels: ["type:data"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Source name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Where it comes from (URL or citation)
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence and terms of use
+      placeholder: CC BY 4.0, public domain, unknown ...
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Intended use
+      description: What will it be used for, and how much of it?
+  - type: textarea
+    id: checks
+    attributes:
+      label: Quality and provenance checks
+      description: Hashes, sample counts, known issues, personal-data review.
+      value: |
+        - [ ] Licence allows this use
+        - [ ] Checksum recorded
+        - [ ] No personal or sensitive data (or handled)
