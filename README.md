@@ -26,6 +26,14 @@ CI is language-aware (Python, Node with npm/pnpm/yarn, Go, Rust, Java) and uses
 `actions/checkout@v7`, `actions/setup-python@v7`, `actions/setup-node@v7`, `actions/setup-go@v7`,
 `actions/setup-java@v6`, `dtolnay/rust-toolchain@stable`.
 
+## What it looks like
+
+![Issues list with priority, team and type labels and step milestones](docs/images/issues.png)
+
+![Issues, pull requests, project roadmap and workflow runs](docs/images/overview-1.png)
+
+![Issues, pull requests, project roadmap and workflow runs](docs/images/overview-2.png)
+
 ## Requirements
 
 `git`, GitHub CLI `gh` (logged in), `python3` 3.9+ (standard library only). No `jq`.
